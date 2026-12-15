@@ -5,20 +5,12 @@ class Solution(object):
         :type n: int
         :rtype: float
         """
-        if n == 0:
-            return 1.0
-
-        exp = abs(n)
-        result = 1.0
-        base = float(x)
+        def helper(base, exp):
+            if exp == 0:
+                return 1.0
+            half = helper(base * base, exp // 2)
+            return half * base if exp % 2 == 1 else half
 
         if n < 0:
-            base = 1.0 / base
-
-        while exp > 0:
-            if exp % 2 == 1:      # Current bit of exponent is 1
-                result *= base
-            base *= base          # Square the base for the next bit
-            exp //= 2             # Shift exponent right by 1 bit
-
-        return result
+            return 1.0 / helper(x, -n)
+        return helper(x, n)
